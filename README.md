@@ -38,9 +38,8 @@ Managing daily tasks can become difficult without a simple way to organize and t
 
 - Shell Validation: ShellCheck
 
-## screenshotlanguage: Bash (#!/usr/bin/env bash)
+## screenshot
 
-![alt text](<assets/images/Screenshot From 2026-11-21 12-17-14.png>)
 
 ## Features
 
@@ -62,15 +61,14 @@ Managing daily tasks can become difficult without a simple way to organize and t
 
 clone the repository
 
-```bash
-git clone https://github.com/abigailbekwah/bash-11-currency-weather-cli.git
-- chmod +x todo.sh
-- ./todo.sh
-- ./todo.sh help
-- ./todo.sh "pratice Git"
-- ./todo.sh add -p high "Learn Linux"
-- ./todo.sh list, ./todo.sh done 1, ./todo.sh delete 1
-```
+git clone [https://github.com/abigailbekwah/bash-10-todo-app.git]
+cd bash-10-todo-app
+-chmod +x todo.sh
+-./todo.sh
+-./todo.sh help
+-./todo.sh "pratice Git"
+-./todo.sh add -p high "Learn Linux"
+-./todo.sh list, ./todo.sh done 1, ./todo.sh delete 1
 
 ## Challenges faces
 
@@ -117,4 +115,3 @@ Junior bash developer
 👨🏽‍💻 Email: <abigailbekwah@gmail.com>​
 
 🌍 Based in Cameroon | Open to remote opportunities
-Was able to understand the question at a point

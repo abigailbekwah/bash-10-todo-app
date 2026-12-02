@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-TASKS_FILE="tasks.csv"
+TASKS_FILE="${TODO_FILE:-$HOME/.local/share/todo/todo.txt}"
 init_storage() {
+    mkdir -p "$(dirname "$TASKS_FILE")"
+
     if [[ ! -f "$TASKS_FILE" ]]; then
         touch "$TASKS_FILE"
     fi
 }
+
+init_storage
+
 get_next_id() {
     if [[ ! -s "$TASKS_FILE" ]]; then
         echo 1
@@ -111,6 +116,7 @@ done_task() {
         echo "Task $target_id done."
     else
         echo "Error: Unknown ID '$target_id'." >&2
+        exit 1
     fi
 }
 
@@ -127,6 +133,7 @@ delete_task() {
         echo "Deleted task $target_id."
     else
         echo "Error: Unknown ID '$target_id'." >&2
+        exit 1
     fi
 }
 case "$1" in
