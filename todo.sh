@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-TASKS_FILE="${TODO_FILE:-$HOME/.local/share/todo/todo.txt}"
+TASKS_FILE="${TODO_FILE:-tasks.csv}"
 init_storage() {
     mkdir -p "$(dirname "$TASKS_FILE")"
 
@@ -87,20 +87,20 @@ show_help() {
 }
 
 list_tasks() {
-    if [[ ! -s "$TASKS_FILE" ]] || ! grep -q "|todo|" "$TASKS_FILE"; then
+    if [[ ! -s "$TASKS_FILE" ]]; then
         echo "No pending tasks found."
         exit 0
     fi
 
-    echo "ID  STATUS  TITLE"
+    echo "ID  STATUS PRIORITY TITLE"
 
-    awk -F'|' -v OFS='|' '$2 == "todo" {
+    awk -F'|' -v OFS='|' '{
     p = ($3 == "high") ? 1 : ($3 == "medium") ? 2 : 3
     print p, $0
     }' "$TASKS_FILE" |
     sort -t'|' -k1,1n |
     cut -d'|' -f2- |
-    awk -F'|' '{ printf "%-4s%-8s%s\n", $1, $2, $4 }'
+    awk -F'|' '{ printf "%-4s%-8s%-10s%s\n", $1, $2,$3, $4 }'
 }
 
 done_task() {

@@ -1,4 +1,4 @@
-# bash-11-todo-app
+# bash-10-todo-app
 
 Bash-10-todo-app is a simple command-line task management application built with Bash. It allows users to add, view, complete, and delete tasks directly from the terminal. Users can also assign priorities to tasks to help organize their work and manage their daily activitie
 
@@ -9,8 +9,6 @@ Managing daily tasks can become difficult without a simple way to organize and t
 ## 📌 Project Goals​
 
 - Modular Architecture: Organize the Bash script into functions such as cmd_add(), list_tasks(), done_task(), and delete_task() to make the code easier to understand and maintain.
-
-- Task Storage: Store tasks in a tasks.csv file using the format id|status|priority|title.
 
 - Task Management: Allow users to add, list, complete, and delete tasks.
 
@@ -24,9 +22,9 @@ Managing daily tasks can become difficult without a simple way to organize and t
 
 ## Tech stack
 
-- Language: Bash (#!/usr/bin/env bash)
+- Language: Bash (#!/usr/bin/bash)
 
-- File Storage: CSV-style text file (tasks.csv)
+- File Storage: CSV-style text file
 
 - Text Processing: awk, grep, and cut
 
@@ -40,12 +38,13 @@ Managing daily tasks can become difficult without a simple way to organize and t
 
 ## screenshot
 
+![alt text](<assets/images/Screenshot From 2026-12-02 10-27-29.png>)
 
 ## Features
 
 - Add Tasks: Create new tasks with automatically generated IDs.
 
-- List Tasks: Display all pending tasks in an organized format.
+- List Tasks: Including pending and completed tasks, with their ID, status, priority, and title.
 
 - Complete Tasks: Mark tasks as done using their IDs.
 
@@ -63,12 +62,12 @@ clone the repository
 
 git clone [https://github.com/abigailbekwah/bash-10-todo-app.git]
 cd bash-10-todo-app
--chmod +x todo.sh
--./todo.sh
--./todo.sh help
--./todo.sh "pratice Git"
--./todo.sh add -p high "Learn Linux"
--./todo.sh list, ./todo.sh done 1, ./todo.sh delete 1
+chmod +x todo.sh
+./todo.sh
+./todo.sh help
+./todo.sh add "pratice Git"
+./todo.sh add -p high "Learn Linux"
+./todo.sh list, ./todo.sh done 1, ./todo.sh delete 1
 
 ## Challenges faces
 
