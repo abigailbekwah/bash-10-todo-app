@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-TASKS_FILE="${TODO_FILE:-tasks.csv}"
+TASKS_FILE="${TODO_FILE:-$HOME/.local/share/todo/todo.txt}"
+
 init_storage() {
     mkdir -p "$(dirname "$TASKS_FILE")"
 
