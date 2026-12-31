@@ -22,13 +22,11 @@ show_help() {
     echo "Usage: ./todo.sh <command> [arguments]"
     echo ""
     echo "Commands:"
-    echo "  add TITLE    Add a new task"
-    echo "  add [-p priority] TITLE    Add a new task (priority: low|medium|high | default: medium)"
-    echo "  list         List all pending tasks"
-    echo "  done ID      Mark a task as completed"
-    echo "  delete ID    Delete a task permanently"
-    echo "  help         Display this help message"
-
+    echo "  add [-p priority] TITLE  Add a new task (priority: low|medium|high; default: medium)"
+    echo "  list                     List all tasks"
+    echo "  done ID                  Mark a task as completed"
+    echo "  delete ID                Delete a task permanently"
+    echo "  help                     Display this help message"
 }
 
 
@@ -93,22 +91,23 @@ list_tasks() {
         exit 0
     fi
 
-    echo "ID  STATUS PRIORITY TITLE"
+    printf "%-5s %-8s %-10s %s\n" "ID" "STATUS" "PRIORITY" "TITLE"
 
-    awk -F'|' -v OFS='|' '{
-    p = ($3 == "high") ? 1 : ($3 == "medium") ? 2 : 3
-    print p, $0
+    awk -F'|' '{
+        p = ($3 == "high") ? 1 : ($3 == "medium") ? 2 : 3
+        print p "|" $1 "|" $2 "|" $3 "|" $4
     }' "$TASKS_FILE" |
-    sort -t'|' -k1,1n |
-    cut -d'|' -f2- |
-    awk -F'|' '{ printf "%-4s%-8s%-10s%s\n", $1, $2,$3, $4 }'
+    sort -t'|' -k1,1n -k2,2n |
+    awk -F'|' '{ 
+        printf "%-5s %-8s %-10s %s\n", $2, $3, $4, $5
+     }'
 }
 
 done_task() {
     local target_id="$1"
-    if [[ -z "$target_id" ]]; then
-        echo "Error: Please specify a task ID."
-        echo "Usage: ./todo.sh done ID"
+
+     if [[ ! "$target_id" =~ ^[0-9]+$ ]]; then
+        echo "Error: Task ID must be a whole number." >&2
         exit 1
     fi
 

@@ -1,6 +1,6 @@
 # bash-10-todo-app
 
-Bash-10-todo-app is a simple command-line task management application built with Bash. It allows users to add, view, complete, and delete tasks directly from the terminal. Users can also assign priorities to tasks to help organize their work and manage their daily activitie
+Bash-10-todo-app is a simple command-line task management application built with Bash. It allows users to add, view, complete, and delete tasks directly from the terminal. Users can also assign priorities to tasks to help organize their work and manage their daily activities.
 
 ## Problem_Statement​
 
@@ -22,7 +22,7 @@ Managing daily tasks can become difficult without a simple way to organize and t
 
 ## Tech stack
 
-- Language: Bash (#!/usr/bin/bash)
+- Language: Bash (#!/usr/bin/env bash)
 
 - File Storage: CSV-style text file
 
@@ -69,7 +69,7 @@ chmod +x todo.sh
 ./todo.sh add -p high "Learn Linux"
 ./todo.sh list, ./todo.sh done 1, ./todo.sh delete 1
 
-## Challenges faces
+## Challenges faced
 
 Understanding how to organize a Bash script using functions and a case statement.
 
